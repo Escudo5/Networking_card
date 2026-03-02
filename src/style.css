@@ -1,0 +1,337 @@
+:root {
+  /* Color Palette - Deeper Obsidian (Space Black) */
+  --bg-dark: #0b0b0d;
+  --accent-primary: #ffffff;
+  --accent-secondary: #a1a1aa;
+  --text-main: #ffffff;
+  --text-muted: #86868b;
+  /* Apple-style muted text */
+
+  /* Enhanced Glassmorphism Tokens */
+  --glass-bg: rgba(28, 28, 30, 0.5);
+  /* Softer, more refined translucent base */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 32px;
+  /* Even more blur for premium feel */
+  --glass-inner-glow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  /* Layout Tokens */
+  --radius-xl: 32px;
+  --radius-lg: 22px;
+  --gap: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* Base Bento Card Style */
+.bento-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-inner-glow), 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.bento-card:active {
+  transform: scale(0.96);
+  background: rgba(45, 45, 47, 0.8);
+}
+
+/* Animated Background */
+.bg-blobs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--accent-primary) 0%, transparent 70%);
+  filter: blur(60px);
+  opacity: 0.15;
+  border-radius: 50%;
+  animation: float 20s infinite alternate;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(100px, 100px);
+  }
+}
+
+/* Layout Utilities */
+.bento-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  width: 100%;
+}
+
+.bento-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(100px, auto);
+  gap: var(--gap);
+}
+
+.hero {
+  grid-column: span 2;
+  padding: 40px 32px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent);
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.profile-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--glass-border);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.status-dot-container {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: var(--bg-dark);
+  padding: 3px;
+  border-radius: 50%;
+  display: flex;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.info-card {
+  grid-column: span 2;
+}
+
+.action-card.primary {
+  grid-column: span 2;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  /* Frosted Glass Look */
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-main);
+}
+
+.action-card.primary .icon {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.action-card.primary:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.action-card.linkedin {
+  grid-column: span 2;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 24px;
+}
+
+.action-card.github,
+.action-card.portfolio {
+  aspect-ratio: 1 / 1;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.highlight {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(52, 199, 89, 0.15);
+  color: #34c759;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  border: 1px solid rgba(52, 199, 89, 0.2);
+  width: fit-content;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #34c759;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #34c759;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Action Cards */
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 600;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  background: var(--glass-bg);
+}
+
+.action-card .card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.action-card .label {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.action-card .subtext {
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.action-card .icon {
+  font-size: 1.8rem;
+  background: rgba(255, 255, 255, 0.05);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.action-card.primary .icon {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Info Card */
+.info-card h3 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.info-card p {
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+/* Footer */
+.footer-msg {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 20px;
+  opacity: 0.5;
+}
