@@ -37,7 +37,7 @@ app.innerHTML = `
     <header class="bento-card hero">
       <div class="hero-content">
         <div class="profile-container">
-          <img src="/images/profile.jpg" alt="${USER_DATA.name}" class="profile-img">
+          <img src="images/profile.jpg" alt="${USER_DATA.name}" class="profile-img">
           <div class="status-dot-container">
             <span class="dot"></span>
           </div>
