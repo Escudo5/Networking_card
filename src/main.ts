@@ -6,7 +6,7 @@ const USER_DATA = {
   email: 'sergio03.dev@gmail.com',
   github: 'https://github.com/Escudo5',
   linkedin: 'https://www.linkedin.com/in/smarquez-/',
-  portfolio: 'https://escudo5.github.io/portfolio/',
+  portfolio: 'https://sergio03dev.vercel.app/',
   icebreaker: 'Pregúntame sobre tecnología, deporte o emprendimiento.',
 }
 
